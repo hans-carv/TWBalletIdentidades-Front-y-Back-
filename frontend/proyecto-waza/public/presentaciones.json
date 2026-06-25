@@ -1,0 +1,117 @@
+[
+  {
+    "id": 11,
+    "name": "𝐀𝐋𝐌𝐀 𝐘 𝐏𝐀𝐒𝐈𝐎𝐍",
+    "date": "2026-12-11",
+    "location": "Teatro Galpon",
+    "image": "/store/Imagenes/posters/poster11.jpg",
+    "zones": [
+      "PlantaAlta",
+      "Laterales"
+    ]
+  },
+  {
+    "id": 10,
+    "name": "𝐑𝐀𝐈𝐂𝐄𝐒", 
+    "date": "2025-12-02",
+    "location": "Teatro Municipal Alberto Saavedra Pérez",
+    "image": "/store/Imagenes/posters/poster10.jpg",
+    "zones": [
+      "PlantaAlta",
+      "Laterales"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "𝐓𝐑𝐀𝐃𝐈𝐂𝐈𝐎𝐍𝐄𝐒",
+    "date": "2025-06-29",
+    "location": "Teatro Modesta Sanjinez",
+    "image": "/store/Imagenes/posters/poster9.jpg",
+    "zones": [
+      "PlantaAlta",
+      "Laterales"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "𝗔𝗡𝗖𝗘𝗦𝗧𝗥𝗢𝗦 𝐏𝐫𝐨𝐭𝐞𝐜𝐭𝐨𝐫𝐞𝐬 𝐝𝐞 𝐧𝐮𝐞𝐬𝐭𝐫𝐨 𝐥𝐞𝐠𝐚𝐝𝐨",
+    "date": "2025-06-11",
+    "location": "Teatro Municipal Alberto Saavedra Pérez",
+    "image": "/store/Imagenes/posters/poster8.jpg",
+    "zones": [
+      "PlantaAlta",
+      "Laterales"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "𝗗𝗔𝗡𝗭𝗔𝗡𝗗𝗘𝗦",
+    "date": "2024-12-22",
+    "location": "Teatro Modesta Sanjinez",
+    "image": "/store/Imagenes/posters/poster7.jpg",
+    "zones": [
+      "PlantaAlta",
+      "Laterales"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "𝗛𝗘𝗥𝗘𝗡𝗖𝗜𝗔𝗦",
+    "date": "2024-06-30",
+    "location": "Teatro Modesta Sanjinez",
+    "image": "  ",
+    "zones": [
+      "PlantaAlta"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "BOLIVIA DIVERSA",
+    "location": "Teatro Galpon",
+    "date": "2023-12-03",
+    "image": "/store/Imagenes/posters/poster5.jpg",
+    "zones": [
+      "PlantaAlta"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "IDENTIDADES BOLIVIANAS",
+    "date": "2023-06-24",
+    "location": "Teatro Modesta Sanjinez",
+    "image": "/store/Imagenes/posters/poster4.jpg",
+    "zones": [
+      "PlantaAlta"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "CULTURA VIVA",
+    "date": "2022-11-13",
+    "location": "Teatro Modesta Sanjinez",
+    "image": "/store/Imagenes/posters/poster3.jpg",
+    "zones": [
+      "PlantaBaja"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "COLORES DE MI TIERRA",
+    "date": "2022-06-18",
+    "location": "Teatro 6 de Agosto",
+    "image": "/store/Imagenes/posters/poster2.jpg",
+    "zones": [
+      "PlantaBaja"
+    ]
+  },
+  {
+    "id": 1,
+    "name": "HILANDO COSTUMBRES",
+    "date": "2021-12-05",
+    "location": "Teatro 6 de Agosto",
+    "image": "/store/Imagenes/posters/poster1.jpg",
+    "zones": [
+      "PlantaBaja"
+    ]
+  }
+]

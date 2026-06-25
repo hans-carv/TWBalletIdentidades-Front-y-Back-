@@ -1,0 +1,129 @@
+package com.qv.ballet_api.service;
+
+import com.qv.ballet_api.dto.EventoDTO;
+import com.qv.ballet_api.entity.Asiento;
+import com.qv.ballet_api.entity.Obra;
+import com.qv.ballet_api.entity.Teatro;
+import com.qv.ballet_api.repository.AsientoRepository;
+import com.qv.ballet_api.repository.ObraRepository;
+import com.qv.ballet_api.repository.TeatroRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+@Service
+public class EventosService {
+
+    @Autowired
+    private ObraRepository obraRepository;
+
+    @Autowired
+    private AsientoRepository asientoRepository;
+
+    @Autowired
+    private TeatroRepository teatroRepository;
+
+    @Transactional
+    public List<Obra> sincronizarCartelera() {
+        List<EventoDTO> apiExterna = Arrays.asList(
+                new EventoDTO("El Lago de los Cisnes", "Teatro Principal", "2026-05-15" ),
+                new EventoDTO("El Cascanueces", "Auditorio Nacional", "2026-12-24")
+        );
+
+        List<Obra> obrasActualizadas = new ArrayList<>();
+
+        for (EventoDTO evento : apiExterna) {
+            if (!obraRepository.existsByTitulo(evento.getTitulo())) {
+
+                Teatro teatroEncontrado = teatroRepository.findByNombre(evento.getTeatro())
+                        .orElseGet(() -> {
+                            Teatro nuevoTeatro = new Teatro();
+                            nuevoTeatro.setNombre(evento.getTeatro());
+                            nuevoTeatro.setCantidadFilas(8);
+                            nuevoTeatro.setAsientosPorFila(10);
+                            nuevoTeatro.setActivo(true);
+                            return teatroRepository.save(nuevoTeatro);
+                        });
+
+                Obra nuevaObra = new Obra();
+                nuevaObra.setTitulo(evento.getTitulo());
+                nuevaObra.setTeatro(teatroEncontrado);
+                nuevaObra.setFecha(java.time.LocalDate.parse(evento.getFecha()));
+                nuevaObra.setActivo(true);
+
+                Obra obraGuardada = obraRepository.save(nuevaObra);
+
+                generarYGuardarAsientos(obraGuardada, teatroEncontrado);
+
+                obrasActualizadas.add(obraGuardada);
+            }
+        }
+        return obraRepository.findAllByActivoTrue();
+    }
+
+    public List<Obra> obtenerCartelera() {
+        return obraRepository.findAllByActivoTrue();
+    }
+
+    @Transactional
+    public Obra crearObraManualmente(Obra nuevaObra, Long idTeatro) {
+        Teatro teatro = teatroRepository.findById(idTeatro)
+                .orElseThrow(() -> new RuntimeException("El Teatro con ID " + idTeatro + " no existe."));
+
+        nuevaObra.setTeatro(teatro);
+        nuevaObra.setActivo(true);
+        Obra obraGuardada = obraRepository.save(nuevaObra);
+
+        generarYGuardarAsientos(obraGuardada, teatro);
+
+        return obraGuardada;
+    }
+
+    public void cambiarEstadoObra(Long id, boolean estado) {
+        Obra obra = obraRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Error: La obra con ID " + id + " no existe en el sistema."));
+        if (obra.isActivo() == estado) {
+            String estadoTexto = estado ? "activada" : "desactivada";
+            throw new RuntimeException("Error de Operación: La obra ya se encuentra " + estadoTexto + " actualmente.");
+        }
+        obra.setActivo(estado);
+        obraRepository.save(obra);
+    }
+
+    private void generarYGuardarAsientos(Obra obra, Teatro teatro) {
+        List<Asiento> nuevosAsientos = new ArrayList<>();
+        int totalFilas = teatro.getCantidadFilas();
+
+        for (int fila = 0; fila < totalFilas; fila++) {
+            String letraFila = obtenerNombreFila(fila);
+            String planta = (fila < (totalFilas / 2)) ? "Planta Baja" : "Planta Alta";
+
+            for (int num = 1; num <= teatro.getAsientosPorFila(); num++) {
+                Asiento silla = new Asiento();
+                silla.setObra(obra);
+                silla.setFila(letraFila);
+                silla.setNumero(num);
+                silla.setOcupado(false);
+                silla.setPlanta(planta);
+
+                nuevosAsientos.add(silla);
+            }
+        }
+        asientoRepository.saveAll(nuevosAsientos);
+    }
+
+
+    private String obtenerNombreFila(int numeroFila) {
+        StringBuilder nombre = new StringBuilder();
+        int temp = numeroFila;
+        while (temp >= 0) {
+            nombre.insert(0, (char) ('A' + (temp % 26)));
+            temp = (temp / 26) - 1;
+        }
+        return nombre.toString();
+    }
+}

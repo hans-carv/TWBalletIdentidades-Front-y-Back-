@@ -1,0 +1,19 @@
+/* quitamos los margenes por defecto del navegador */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+/* el contenedor principal ocupa toda la altura de la pantalla */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/*footer hacia abajo */
+.main-content {
+  flex: 1; 
+  width: 100%;
+}

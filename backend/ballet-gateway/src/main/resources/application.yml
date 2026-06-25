@@ -1,0 +1,56 @@
+server:
+  port: 8000
+
+spring:
+  application:
+    name: ballet-gateway
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "http://localhost:5173"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+            allowCredentials: true
+
+      routes:
+        - id: taquilla-service
+          uri: http://localhost:8082
+          predicates:
+            - Path=/api/taquilla/**, /api/upload/**, /uploads/**
+
+        - id: canjes-service
+          uri: http://localhost:8083
+          predicates:
+            - Path=/api/canjes/**
+
+        - id: novedades-service
+          uri: http://localhost:8084
+          predicates:
+            - Path=/api/contenido/**, /api/upload-novedades/**, /uploads-novedades/**
+
+        - id: auth-service
+          uri: http://localhost:8080
+          predicates:
+            - Path=/api/auth/**
+
+        - id: oauth-server-token
+          uri: http://localhost:8080
+          predicates:
+            - Path=/oauth2/**
+
+springdoc:
+  swagger-ui:
+    urls:
+      - name: "Registro y Seguridad"
+        url: http://localhost:8080/v3/api-docs
+      - name: "Obras"
+        url: http://localhost:8082/v3/api-docs
+      - name: "Canjes"
+        url: http://localhost:8083/v3/api-docs
+      - name: "Novedades"
+        url: http://localhost:8084/v3/api-docs
+    oauth:
+      clientId: ballet-web
+      clientSecret: secreto-web

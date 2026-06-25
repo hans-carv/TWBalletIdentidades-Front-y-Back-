@@ -1,0 +1,44 @@
+[
+  {
+    "id": 7,
+    "titulo": "𝗜𝗗𝗘𝗡𝗧𝗜𝗗𝗔𝗗𝗘𝗦 REPRESENTA A BOLIVIA EN MEXICO",
+    "descripcion": "Identidades se presenta en Mexico rompiendo fronteras, llevando la riqueza de nuestras danzas y tradiciones a un escenario internacional. Agradecemos a todos por su apoyo y por ser parte de esta experiencia inolvidable.",
+    "imagen": "/store/Imagenes/viajes/viajeMexico.jpg"
+  },
+  {
+    "id": 6,
+    "titulo": "UNA BELLA NOCHE EN EL TEATRO MUNICIPAL",
+    "descripcion": "Identidades brilla en el Teatro Municipal, compartiendo una noche llena de arte, cultura y emociones con el público presente. Agradecemos a todos por su apoyo y por ser parte de esta experiencia inolvidable.",
+    "imagen": "/store/Imagenes/noticias/noticiaMunicipal.jpg"
+  },
+  {
+    "id": 5,
+    "titulo": "𝗜𝗗𝗘𝗡𝗧𝗜𝗗𝗔𝗗𝗘𝗦 SIN LIMITES",
+    "descripcion": "Identidades presente en actos gubernamentales junto a los altos mandos policiales y del ejército boliviano, compartiendo la riqueza de nuestras danzas y fortaleciendo los lazos culturales que nos unen como nación.",
+    "imagen": "/store/Imagenes/noticias/noticiaG.jpg"
+  },
+  {
+    "id": 4,
+    "titulo": "𝗜𝗗𝗘𝗡𝗧𝗜𝗗𝗔𝗗𝗘𝗦 𝗣𝗥𝗘𝗦𝗘𝗡𝗧𝗘 𝗘𝗡 𝗘𝗟 𝗗Í𝗔 𝗗𝗘𝗟 𝗣𝗘𝗔𝗧𝗢𝗡",
+    "descripcion": "Agradecemos a la Subalcaldia Centro por la invitación a las actividades organizadas por el día del peatón, donde pudimos compartir una hermosa cueca cochabambina con el público presente.",
+    "imagen": "/store/Imagenes/noticias/noticia1.jpg"
+  },
+  {
+    "id": 3,
+    "titulo": "¡𝙀𝙎𝙏𝙍𝙀𝙉𝘼𝙈𝙊𝙎 𝙐𝙉𝘼 𝙉𝙐𝙀𝙑𝘼 𝙋𝙄𝙀𝙇!",
+    "descripcion": "Con mucha emoción compartimos con ustedes la presentación oficial de nuestro nuevo deportivo, un símbolo que representa la esencia, la identidad y el compromiso de nuestro estudio de danza con nuestras raíces y nuestra pasión por el arte.",
+    "imagen": "/store/Imagenes/noticias/NuevoDeportivo.jpg"
+  },
+  {
+    "id": 2,
+    "titulo": "FESTIVAL EN COSTA RICA",
+    "descripcion": "Identidades brilla representando a Bolivia en el Festival de Folklore en Costa Rica, dando a conocer la belleza de la cultura Boliviana. Gracias Costa Rica por la calidez!",
+    "imagen": "/store/Imagenes/noticias/noticia3.jpg"
+  },
+  {
+    "id": 1,
+    "titulo": "𝗜𝗗𝗘𝗡𝗧𝗜𝗗𝗔𝗗𝗘𝗦 𝗘𝗡 𝗟𝗔 𝗙𝗘𝗥𝗜𝗔 𝗖𝗨𝗟𝗧𝗨𝗥𝗔𝗟 𝗗𝗘 𝗠𝗜𝗟 𝗖𝗢𝗟𝗢𝗥𝗘𝗦 𝟮𝟬𝟮𝟱",
+    "descripcion": "  ",
+    "imagen": "/store/Imagenes/noticias/image.jpg"
+  }
+]
